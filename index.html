@@ -122,7 +122,8 @@ async function fetchBytes(url) {
     const { done, value } = await reader.read();
     if (done) break;
     parts.push(value); got += value.length;
-    status('Downloading model ' + (got / 1e6).toFixed(1) + (total ? ' / ' + (total / 1e6).toFixed(1) : '') + ' MB');
+    // content-length is the compressed size when the server gzips, so only show it while it still fits
+    status('Downloading model ' + (got / 1e6).toFixed(1) + (total && got <= total ? ' / ' + (total / 1e6).toFixed(1) : '') + ' MB');
   }
   const out = new Uint8Array(got); let o = 0;
   for (const p of parts) { out.set(p, o); o += p.length; }
